@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revenda Cosméticos — Beleza com delicadeza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="index.html" class="brand">Revenda <span>Cosméticos</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Início</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li class="cart-link-item">
+        <a href="carrinho.html" class="cart-link">🛍 <span class="label">Carrinho</span> <span id="cart-count">0</span></a>
+      </li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-seal">
+      <div class="hero-seal-inner">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C97B92" stroke-width="1.2">
+          <circle cx="12" cy="12" r="2.4"/>
+          <path d="M12 9.4c-1.7-2.2-1.7-4.4 0-6.4 1.7 2 1.7 4.2 0 6.4Z"/>
+          <path d="M12 14.6c1.7 2.2 1.7 4.4 0 6.4-1.7-2-1.7-4.2 0-6.4Z"/>
+          <path d="M9.4 12c-2.2-1.7-4.4-1.7-6.4 0 2 1.7 4.2 1.7 6.4 0Z"/>
+          <path d="M14.6 12c2.2-1.7 4.4-1.7 6.4 0-2 1.7-4.2 1.7-6.4 0Z"/>
+        </svg>
+      </div>
+    </div>
+    <h1>Beleza que floresce em cada detalhe</h1>
+    <p class="subtitle">Perfumaria, skincare e maquiagem selecionados com carinho para realçar sua beleza natural.</p>
+    <div class="hero-actions">
+      <a href="catalogo.html" class="btn btn-primary">Ver catálogo completo</a>
+      <a href="https://wa.me/5575982311003" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar no WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="flourish">
+    <svg width="120" height="20" viewBox="0 0 120 20" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M0 10 H45"/>
+      <circle cx="60" cy="10" r="4"/>
+      <path d="M75 10 H120"/>
+    </svg>
+  </div>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Destaques da semana</h2>
+      <p>Uma pequena amostra do que você encontra no nosso catálogo</p>
+    </div>
+    <div class="product-grid" id="destaques-grid"></div>
+    <div style="text-align:center; margin-top:40px;">
+      <a href="catalogo.html" class="btn btn-outline">Ver todos os produtos</a>
+    </div>
+  </section>
+
+  <footer>
+    <h3>Revenda Cosméticos</h3>
+    <p>Produtos com estoque físico, entrega combinada e atendimento próximo.</p>
+    <div class="footer-links">
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrinho.html">Carrinho</a>
+      <a href="https://wa.me/5575982311003" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+    <p class="fine-print">© 2026 Revenda Cosméticos. Feito com carinho.</p>
+  </footer>
+
+  <a href="#" id="whatsapp-float-link" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+    💬 Fale conosco
+  </a>
+
+  <script src="script.js"></script>
+  <script>
+    // Mostra só os 3 primeiros produtos como "destaques" na home
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("destaques-grid");
+      PRODUTOS.slice(0, 3).forEach(p => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-seal">${iconeFlor()}</div>
+          <div class="product-category">${p.categoria}</div>
+          <h3>${p.nome}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="product-price">${formatarPreco(p.preco)}</div>
+          <button class="btn-add" data-id="${p.id}">Adicionar ao carrinho</button>
+        `;
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll(".btn-add").forEach(btn => {
+        btn.addEventListener("click", () => {
+          adicionarAoCarrinho(Number(btn.dataset.id));
+          btn.textContent = "Adicionado ✓";
+          btn.classList.add("added");
+          setTimeout(() => {
+            btn.textContent = "Adicionar ao carrinho";
+            btn.classList.remove("added");
+          }, 1200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

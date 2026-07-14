@@ -1,0 +1,537 @@
+/* ============================================
+   VARIÁVEIS DE DESIGN — mude aqui para afetar o site inteiro
+   ============================================ */
+:root {
+  --blush: #FDF3EF;
+  --rose: #C97B92;
+  --rose-dark: #B2617B;
+  --rose-light: #F6DDE3;
+  --plum: #4A2438;
+  --gold: #C9A66B;
+  --cream: #FFFFFF;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(74, 36, 56, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--blush);
+  color: var(--plum);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--plum);
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+/* Acessibilidade: foco visível para quem navega pelo teclado */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: 3px;
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   CABEÇALHO / NAVEGAÇÃO
+   ============================================ */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6vw;
+  background: rgba(253, 243, 239, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rose-light);
+}
+
+.top-nav .brand {
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+.top-nav .brand span { color: var(--rose-dark); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--rose-dark);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--rose);
+  color: #fff !important;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.cart-link:hover { background: var(--rose-dark); }
+
+.cart-link::after { display: none; }
+
+#cart-count {
+  background: #fff;
+  color: var(--rose-dark);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   DIVISOR ASSINATURA — flourish botânico em linha fina
+   ============================================ */
+.flourish {
+  display: flex;
+  justify-content: center;
+  margin: 48px 0;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* ============================================
+   HERO (página inicial)
+   ============================================ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px 6vw 60px;
+  background: radial-gradient(circle at 50% 0%, var(--rose-light) 0%, var(--blush) 65%);
+}
+
+.hero-seal {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  padding: 6px;
+  margin-bottom: 28px;
+  animation: seal-in 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero-seal-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px var(--rose-light);
+}
+
+@keyframes seal-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  max-width: 16ch;
+}
+
+.hero p.subtitle {
+  margin-top: 18px;
+  max-width: 46ch;
+  font-size: 1.05rem;
+  color: var(--rose-dark);
+}
+
+.hero-actions {
+  margin-top: 36px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ============================================
+   BOTÕES
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover { background: var(--rose-dark); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--rose);
+  color: var(--rose-dark);
+}
+.btn-outline:hover { background: var(--rose-light); }
+
+.btn-whatsapp {
+  background: #ffffff;
+  color: #3f7d54;
+  border: 1px solid #cfe7d6;
+}
+.btn-whatsapp:hover { background: #f1faf3; }
+
+/* ============================================
+   SEÇÃO GENÉRICA
+   ============================================ */
+.section {
+  padding: 20px 6vw 70px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.section-heading p {
+  color: var(--rose-dark);
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   GRID DE PRODUTOS
+   ============================================ */
+.filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--rose-light);
+  background: var(--cream);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover { background: var(--rose-light); }
+
+.filter-pill.active {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.product-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(201, 166, 107, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(74, 36, 56, 0.12);
+}
+
+.product-seal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--rose-dark);
+}
+
+.product-category {
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.product-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.product-card .desc {
+  font-size: 0.85rem;
+  color: #7a5e66;
+  margin-bottom: 14px;
+  flex-grow: 1;
+}
+
+.product-price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--rose-dark);
+  margin-bottom: 14px;
+}
+
+.btn-add {
+  width: 100%;
+  background: var(--rose-light);
+  color: var(--rose-dark);
+  border: none;
+  padding: 10px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-add:hover { background: var(--rose); color: #fff; }
+
+.btn-add.added { background: var(--rose); color: #fff; }
+
+/* ============================================
+   CARRINHO
+   ============================================ */
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+}
+
+.cart-item-seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--rose-dark);
+}
+
+.cart-item-info { flex-grow: 1; }
+.cart-item-info h4 { font-size: 1.05rem; font-family: var(--font-display); }
+.cart-item-info span { font-size: 0.8rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--rose-light);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.qty-control button {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--rose-dark);
+  cursor: pointer;
+  width: 22px;
+}
+
+.cart-item-price {
+  min-width: 90px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--plum);
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #b6889a;
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+.cart-summary {
+  background: var(--rose-light);
+  border-radius: var(--radius);
+  padding: 26px;
+  max-width: 380px;
+  margin-left: auto;
+  text-align: right;
+}
+
+.cart-summary .total-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--rose-dark);
+}
+
+/* ============================================
+   RODAPÉ
+   ============================================ */
+footer {
+  background: var(--plum);
+  color: #f2e4e9;
+  padding: 50px 6vw 30px;
+  text-align: center;
+}
+
+footer h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+footer p { font-size: 0.85rem; opacity: 0.8; margin-bottom: 20px; }
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+footer .footer-links a {
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 2px;
+}
+
+footer .fine-print {
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+
+/* ============================================
+   BOTÃO FLUTUANTE WHATSAPP
+   ============================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  color: #3f7d54;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(74,36,56,0.18);
+  border: 1px solid #cfe7d6;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover { transform: translateY(-3px); }
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 720px) {
+  .top-nav { padding: 14px 5vw; }
+  .nav-links { gap: 16px; font-size: 0.85rem; }
+  .nav-links li:not(.cart-link-item) span.label { display: none; }
+  .hero { padding: 60px 6vw 40px; }
+  .cart-item { flex-wrap: wrap; }
+  .cart-summary { max-width: 100%; }
+}
